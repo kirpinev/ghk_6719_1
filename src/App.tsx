@@ -11,25 +11,30 @@ import bulb from "./assets/bulb.png";
 import { LS, LSKeys } from "./ls";
 import { appSt } from "./style.css";
 import { Gap } from "@alfalab/core-components/gap";
-import { ThxLayout } from "./thx/ThxLayout.tsx";
-import { useState } from "react";
 import { LockOpenLineMIcon } from "@alfalab/icons-glyph/LockOpenLineMIcon";
-import { ChevronDownMIcon } from "@alfalab/icons-glyph/ChevronDownMIcon";
+import { Accordion } from "@alfalab/core-components/accordion";
+import { Space } from "@alfalab/core-components/space";
+
+const deepLink =
+  "alfabank://sdui_screen?screenName=InvestmentLongread&fromCurrent=true&shouldUseBottomSafeArea=true&shouldUseBottomSafeArea=true&endpoint=v1/invest-main-screen-view/investment-longread/55160%3flocation=AM_WN_MAIN%26campaignCode=ONB_ME2ME_S1";
+
+const Redirect = () => {
+  window.location.href = deepLink;
+
+  return null;
+};
 
 export const App = () => {
-  const [thxShow, setThx] = useState(LS.getItem(LSKeys.ShowThx, false));
-
   const submit = () => {
     window.gtag("event", "6719_get_sub", {
       variant_name: "6719_1",
     });
 
     LS.setItem(LSKeys.ShowThx, true);
-    setThx(true);
   };
 
-  if (thxShow) {
-    return <ThxLayout />;
+  if (LS.getItem(LSKeys.ShowThx, false)) {
+    return <Redirect />;
   }
 
   return (
@@ -89,45 +94,107 @@ export const App = () => {
 
         <Gap size={16} />
 
-        <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-          <img src={feet} alt="" width="24px" height="24px" />
-          <Typography.Text view="primary-small" style={{ marginRight: "auto" }}>
-            Шаг 1: Зайдите на главную
-          </Typography.Text>
-          <ChevronDownMIcon color="grey" />
-        </div>
-        <Gap size={12} />
-        <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-          <img src={magRight} alt="" width="24px" height="24px" />
-          <Typography.Text view="primary-small" style={{ marginRight: "auto" }}>
-            Шаг 2: Воспользуйтесь поиском
-          </Typography.Text>
-          <ChevronDownMIcon color="grey" />
-        </div>
-        <Gap size={12} />
-        <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-          <img src={gear} alt="" width="24px" height="24px" />
-          <Typography.Text view="primary-small" style={{ marginRight: "auto" }}>
-            Шаг 3: Настройка автоплатежа
-          </Typography.Text>
-          <ChevronDownMIcon color="grey" />
-        </div>
-        <Gap size={12} />
-        <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-          <img src={whiteCheckMark} alt="" width="24px" height="24px" />
-          <Typography.Text view="primary-small" style={{ marginRight: "auto" }}>
-            Шаг 4: Создайте платёж
-          </Typography.Text>
-          <ChevronDownMIcon color="grey" />
-        </div>
-        <Gap size={12} />
-        <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-          <img src={bulb} alt="" width="24px" height="24px" />
-          <Typography.Text view="primary-small" style={{ marginRight: "auto" }}>
-            Шаг 5: Автоматизируйте
-          </Typography.Text>
-          <ChevronDownMIcon color="grey" />
-        </div>
+        <Space fullWidth={true}>
+          <Accordion
+            header={
+              <div
+                style={{ display: "flex", gap: "16px", alignItems: "center" }}
+              >
+                <img src={feet} alt="" width="24px" height="24px" />
+                <Typography.Text view="primary-small">
+                  Шаг 1: Зайдите на главную
+                </Typography.Text>
+              </div>
+            }
+          >
+            <Typography.Text
+              view="primary-small"
+              style={{ marginRight: "auto" }}
+            >
+              В приложении или Альфа-Онлайн нажмите на иконку лупы
+            </Typography.Text>
+          </Accordion>
+          <Accordion
+            header={
+              <div
+                style={{ display: "flex", gap: "16px", alignItems: "center" }}
+              >
+                <img src={magRight} alt="" width="24px" height="24px" />
+                <Typography.Text view="primary-small">
+                  Шаг 2: Воспользуйтесь поиском
+                </Typography.Text>
+              </div>
+            }
+          >
+            <Typography.Text
+              view="primary-small"
+              style={{ marginRight: "auto" }}
+            >
+              Введите Автоплатежи и перейдите в раздел
+            </Typography.Text>
+          </Accordion>
+          <Accordion
+            header={
+              <div
+                style={{ display: "flex", gap: "16px", alignItems: "center" }}
+              >
+                <img src={gear} alt="" width="24px" height="24px" />
+                <Typography.Text view="primary-small">
+                  Шаг 3: Настройка автоплатежа
+                </Typography.Text>
+              </div>
+            }
+          >
+            <Typography.Text
+              view="primary-small"
+              style={{ marginRight: "auto" }}
+            >
+              Нажмите «+» → Автопополнение из другого банка. Выберите, откуда
+              обычно отправляете себе деньги, укажите сумму и частоту переводов
+            </Typography.Text>
+          </Accordion>
+          <Accordion
+            header={
+              <div
+                style={{ display: "flex", gap: "16px", alignItems: "center" }}
+              >
+                <img src={whiteCheckMark} alt="" width="24px" height="24px" />
+                <Typography.Text view="primary-small">
+                  Шаг 4: Создайте платёж
+                </Typography.Text>
+              </div>
+            }
+          >
+            <Typography.Text
+              view="primary-small"
+              style={{ marginRight: "auto" }}
+            >
+              Тут все просто 🙂
+            </Typography.Text>
+          </Accordion>
+          <Accordion
+            header={
+              <div
+                style={{ display: "flex", gap: "16px", alignItems: "center" }}
+              >
+                <img src={bulb} alt="" width="24px" height="24px" />
+                <Typography.Text view="primary-small">
+                  Шаг 5: Автоматизируйте
+                </Typography.Text>
+              </div>
+            }
+          >
+            <Typography.Text
+              view="primary-small"
+              style={{ marginRight: "auto" }}
+            >
+              Отключите подтверждение операций. Так переводы будут приходить
+              автоматически, а вам не придётся каждый раз вводить код. Отключить
+              подтверждения можно в настройках приложения другого банка или
+              через поддержку
+            </Typography.Text>
+          </Accordion>
+        </Space>
 
         <Gap size={32} />
 
@@ -141,7 +208,7 @@ export const App = () => {
       <Gap size={96} />
 
       <div className={appSt.bottomBtn}>
-        <ButtonMobile block view="primary" onClick={submit}>
+        <ButtonMobile block view="primary" href={deepLink} onClick={submit}>
           Закрепить скил
         </ButtonMobile>
       </div>
